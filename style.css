@@ -297,7 +297,7 @@ body {
 }
 
 #form {
-  box-shadow: inset 10px 10px 15px #9efffd;
+  box-shadow: inset 0 0 15px #9efffd;
   width: 500px;
   height: 500px;
   margin-left: 400px;
