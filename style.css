@@ -37,6 +37,27 @@ body {
   text-align: center;
 }
 
+.learn-more {
+  text-align: center;
+  padding: 30px;
+  margin: 20px 0;
+  background-color: #f1f1f1;
+}
+
+.learn-more a {
+  background-color: #04AA6D;
+  color: white;
+  padding: 15px 30px;
+  font-size: 22px;
+  text-decoration: none;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.learn-more a:hover {
+  background-color: #038857;
+}
+
 .section1 {
   text-align: center;
   padding: 50px 80px;
