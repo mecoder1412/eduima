@@ -1,0 +1,56 @@
+// --------------------------
+// REGISTRATION PAGE LOGIC
+// --------------------------
+if (document.getElementById("registerForm")) {
+
+  document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("regName").value;
+    let email = document.getElementById("regEmail").value;
+    let password = document.getElementById("regPassword").value;
+    let gender = document.querySelector("input[name='gender']:checked").value;
+
+    // Save user info in localStorage
+    localStorage.setItem("userName", name);
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("userPassword", password);
+    localStorage.setItem("userGender", gender);
+
+    alert("Registration successful! Redirecting to Home Page...");
+    window.location.href = "index.html";
+  });
+
+}
+
+// --------------------------
+// LOGIN PAGE LOGIC
+// --------------------------
+if (document.getElementById("loginForm")) {
+
+  document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let savedEmail = localStorage.getItem("userEmail");
+    let savedPassword = localStorage.getItem("userPassword");
+
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+
+    // If no registration found
+    if (!savedEmail || !savedPassword) {
+      alert("You must register first before logging in.");
+      window.location.href = "Reg.html";
+      return;
+    }
+
+    // Correct login
+    if (email === savedEmail && password === savedPassword) {
+      alert("Login successful! Redirecting to Home Page...");
+      window.location.href = "index.html";
+    } else {
+      alert("Incorrect email or password. Try again.");
+    }
+  });
+
+}
