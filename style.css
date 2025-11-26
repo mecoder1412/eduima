@@ -3,6 +3,10 @@ html {
   width: 100%;
 }
 
+.navbar {
+  text-align: center;
+}
+
 .navbar a {
   text-decoration: none;
   color: black;
