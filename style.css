@@ -3,15 +3,16 @@ html {
   width: 100%;
 }
 
-.navbar a {
+.navbar {
   text-align: center;
+}
+
+.navbar a {
   text-decoration: none;
   color: black;
   font-size: 25px;
   margin: 10px;
-
   padding: 14px;
-
 }
 
 .navbar a:hover {
@@ -190,7 +191,8 @@ body {
   font-size: 35px;
   font-weight: bold;
 }
-.c{
+
+.c {
   background-image: url('Animal_diversity.jpg');
   height: 300px;
   position: relative;
@@ -200,7 +202,8 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
-.c1{
+
+.c1 {
   background-image: url('https://images.fineartamerica.com/images-medium-large-5/234-male-anatomy-pixologicstudioscience-photo-library.jpg');
   height: 300px;
   position: relative;
@@ -210,7 +213,8 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
-.c2{
+
+.c2 {
   background-image: url('https://th.bing.com/th/id/OIP.gtfpjLdwJ-113QOmhwrWPQHaFS?rs=1&pid=ImgDetMain');
   height: 300px;
   position: relative;
@@ -220,7 +224,8 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
-.c3{
+
+.c3 {
   background-image: url('https://th.bing.com/th/id/R.dcdf696bed097eb0eeb3a901a44250d8?rik=mV38RuxiLx%2f%2biQ&riu=http%3a%2f%2favignadiagnostics.com%2fcreating-clarity%2fwp-content%2fuploads%2f2022%2f01%2fPathology-is-not-only-about-instant-blood-tests.jpg&ehk=Z%2brdFhj3X4bVNaVf65bF30bi%2feST%2frli4bVL6xMDow0%3d&risl=&pid=ImgRaw&r=015c39b1acc82_1.3346548bd5e4c5d322ebd92682882089.jpeg');
   height: 300px;
   position: relative;
@@ -230,7 +235,8 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
-.c4{
+
+.c4 {
   background-image: url('https://images.theconversation.com/files/130031/original/image-20160711-9271-wef2ee.jpg?ixlib=rb-1.1.0&q=45&auto=format&w=926&fit=clip');
   height: 300px;
   position: relative;
@@ -240,7 +246,8 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
-.c5{
+
+.c5 {
   background-image: url('https://biology.mit.edu/wp-content/uploads/2017/12/E.-coli-Bacteria_Credit_NIH.jpeg');
   height: 300px;
   position: relative;
@@ -250,7 +257,8 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
-.c6{
+
+.c6 {
   background-image: url('https://www.frontiersin.org/files/Articles/809244/fimmu-12-809244-HTML/image_m/fimmu-12-809244-g001.jpg');
   height: 300px;
   position: relative;
@@ -260,7 +268,8 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
-.c7{
+
+.c7 {
   background-image: url('https://www.thoughtco.com/thmb/pTDTZI1GH12gJr-DEyozAcVOGvA=/1500x1039/filters:fill(auto,1)/genes-DNA-573388755f9b58723d5eb4fd.jpg');
   height: 300px;
   position: relative;
@@ -270,7 +279,8 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
-.c8{
+
+.c8 {
   background-image: url('https://th.bing.com/th/id/R.99af20e1d2f1fd69f80fb26cf7938a00?rik=MN6xNnuI8X88bQ&pid=ImgRaw&r=0');
   height: 300px;
   position: relative;
@@ -280,22 +290,28 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
-#form{
-  box-shadow:25px 17px 15px #9efffd;
 
-  width:600px;
-  height:750px;
-  margin-left:400px;
-   margin-top:100px;
-  font-size:28px;
+#form {
+  box-shadow: 25px 17px 15px #9efffd;
+
+  width: 600px;
+  height: 750px;
+  margin-left: 400px;
+  margin-top: 100px;
+  font-size: 28px;
 }
-input[type=text],input[type=password],input[type=email]{
-  width:300px;
-  height:50px;
+
+input[type=text],
+input[type=password],
+input[type=email] {
+  width: 300px;
+  height: 50px;
 }
-input[type=submit]{
-  font-size:28px;
+
+input[type=submit] {
+  font-size: 28px;
 }
+
 /* Dropdown Button */
 .dropbtn {
   background-color: #04AA6D;
@@ -317,7 +333,7 @@ input[type=submit]{
   position: absolute;
   background-color: #f1f1f1;
   min-width: 160px;
-  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
   z-index: 1;
 }
 
@@ -330,10 +346,16 @@ input[type=submit]{
 }
 
 /* Change color of dropdown links on hover */
-.dropdown-content a:hover {background-color: #ddd;}
+.dropdown-content a:hover {
+  background-color: #ddd;
+}
 
 /* Show the dropdown menu on hover */
-.dropdown:hover .dropdown-content {display: block;}
+.dropdown:hover .dropdown-content {
+  display: block;
+}
 
 /* Change the background color of the dropdown button when the dropdown content is shown */
-.dropdown:hover .dropbtn {background-color: #3e8e41;}
+.dropdown:hover .dropbtn {
+  background-color: #3e8e41;
+}
