@@ -1,8 +1,7 @@
 // --------------------------
-// REGISTRATION PAGE LOGIC
+// REGISTRATION PAGE LOGIC (index.html)
 // --------------------------
 if (document.getElementById("registerForm")) {
-
   document.getElementById("registerForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
@@ -18,16 +17,14 @@ if (document.getElementById("registerForm")) {
     localStorage.setItem("userGender", gender);
 
     alert("Registration successful! Redirecting to Home Page...");
-    window.location.href = "index.html";
+    window.location.href = "home.html"; // goes to homepage after register
   });
-
 }
 
 // --------------------------
-// LOGIN PAGE LOGIC
+// LOGIN PAGE LOGIC (login.html)
 // --------------------------
 if (document.getElementById("loginForm")) {
-
   document.getElementById("loginForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
@@ -40,17 +37,16 @@ if (document.getElementById("loginForm")) {
     // If no registration found
     if (!savedEmail || !savedPassword) {
       alert("You must register first before logging in.");
-      window.location.href = "Reg.html";
+      window.location.href = "index.html"; // registration page is index now
       return;
     }
 
     // Correct login
     if (email === savedEmail && password === savedPassword) {
       alert("Login successful! Redirecting to Home Page...");
-      window.location.href = "index.html";
+      window.location.href = "home.html";
     } else {
       alert("Incorrect email or password. Try again.");
     }
   });
-
 }

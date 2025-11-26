@@ -1,48 +1,60 @@
 <!DOCTYPE html>
 <html>
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width">
-  <title>replit</title>
+  <title>Register</title>
   <link href="style.css" rel="stylesheet" type="text/css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="icon" type="image/png" href="EDUIMA.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Sedan:ital@0;1&display=swap" rel="stylesheet">
-  <style>
-    p {
-      font-size: 25px;
-    }
-  </style>
 </head>
-
 <body>
-  <header>
-      <div class="navbar">
 
-        <div class="dropdown">
-          <button class="dropbtn">Login/Register</button>
-          <div class="dropdown-content">
-            <a href="Reg.html">Register</a>
-            <a href="login.html">Login</a>
-          </div>
-        </div>
-
-        <a href="index.html">Home</a>
-        <a href="Physics.html">Physics</a>
-        <a href="Biology.html">Biology</a>
-        <a href="Chemistry.html">Chemistry</a>
+<header>
+  <div class="navbar">
+    <div class="dropdown">
+      <button class="dropbtn">Login/Register</button>
+      <div class="dropdown-content">
+        <a href="index.html">Register</a>
+        <a href="login.html">Login</a>
       </div>
-  </header>
-  <main>
-    <center>
-      <h1>Welcome to EDUIMA</h1>
-      <img src="EDUIMA.jpg" alt="EDUIMA" height="350" width="350" style="margin-left:75px ;">
-      <p>EDUIMA is an educational application which can help children of all ages learn science. This site contains the
-        concepts of physics, biology, chemistry and you can know about you as well.</p>
-    </center>
-  </main>
-</body>
+    </div>
+    <a href="home.html">Home</a>
+    <a href="Physics.html">Physics</a>
+    <a href="Biology.html">Biology</a>
+    <a href="Chemistry.html">Chemistry</a>
+  </div>
+</header>
 
+<main>
+  <div id="form">
+    <form id="registerForm">
+      <fieldset>
+        <legend>Registration form</legend>
+
+        <label for="regName">Name:</label><br>
+        <input type="text" id="regName" required><br><br>
+
+        <label for="regEmail">Email id:</label><br>
+        <input type="email" id="regEmail" required><br><br>
+
+        <label for="regPassword">Password:</label><br>
+        <input type="password" id="regPassword" required><br><br>
+
+        <label>Select your gender</label><br>
+        <input type="radio" name="gender" value="Female" required> Female<br>
+        <input type="radio" name="gender" value="Male" required> Male<br><br>
+
+        <input type="submit" value="Register">
+      </fieldset>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <div class="footer">
+    <p>All rights reserved by <i>Imani Wambui Kabuchi</i></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
 </html>
