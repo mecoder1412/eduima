@@ -50,3 +50,16 @@ if (document.getElementById("loginForm")) {
     }
   });
 }
+// Pages that require registration/login
+const protectedPages = ["home.html", "Physics.html", "Biology.html", "Chemistry.html"];
+
+// Only run this check on protected pages
+if (protectedPages.some(page => window.location.pathname.includes(page))) {
+    let userEmail = localStorage.getItem("userEmail");
+    if (!userEmail) {
+        alert("You must register first!");
+        window.location.href = "index.html"; // registration page
+    }
+}
+
+
