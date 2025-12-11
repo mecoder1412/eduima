@@ -1,65 +1,98 @@
-// --------------------------
-// REGISTRATION PAGE LOGIC (index.html)
-// --------------------------
-if (document.getElementById("registerForm")) {
-  document.getElementById("registerForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+// Views
+const signUpView = document.getElementById("signUpView");
+const signInView = document.getElementById("signInView");
+const welcomeView = document.getElementById("welcomeView");
 
-    let name = document.getElementById("regName").value;
-    let email = document.getElementById("regEmail").value;
-    let password = document.getElementById("regPassword").value;
-    let gender = document.querySelector("input[name='gender']:checked").value;
+// Messages
+const signUpMessage = document.getElementById("signUpMessage");
+const signInMessage = document.getElementById("signInMessage");
 
-    // Save user info in localStorage
-    localStorage.setItem("userName", name);
-    localStorage.setItem("userEmail", email);
-    localStorage.setItem("userPassword", password);
-    localStorage.setItem("userGender", gender);
+// Buttons
+const signUpBtn = document.getElementById("signUpBtn");
+const signInBtn = document.getElementById("signInBtn");
+const goToSignIn = document.getElementById("goToSignIn");
+const goToSignUp = document.getElementById("goToSignUp");
+const logoutBtn = document.getElementById("logoutBtn");
 
-    alert("Registration successful! Redirecting to Home Page...");
-    window.location.href = "home.html"; // goes to homepage after register
-  });
-}
+// Inputs
+const signupUsername = document.getElementById("signupUsername");
+const signupPIN = document.getElementById("signupPIN");
+const signinUsername = document.getElementById("signinUsername");
+const signinPIN = document.getElementById("signinPIN");
 
-// --------------------------
-// LOGIN PAGE LOGIC (login.html)
-// --------------------------
-if (document.getElementById("loginForm")) {
-  document.getElementById("loginForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+// Welcome
+const welcomeUsername = document.getElementById("welcomeUsername");
 
-    let savedEmail = localStorage.getItem("userEmail");
-    let savedPassword = localStorage.getItem("userPassword");
+// Switch views
+goToSignIn.addEventListener("click", () => switchView("signIn"));
+goToSignUp.addEventListener("click", () => switchView("signUp"));
+logoutBtn.addEventListener("click", () => {
+    switchView("signUp");
+    signinUsername.value = "";
+    signinPIN.value = "";
+});
 
-    let email = document.getElementById("loginEmail").value;
-    let password = document.getElementById("loginPassword").value;
+// Sign Up logic
+signUpBtn.addEventListener("click", () => {
+    const username = signupUsername.value.trim();
+    const pin = signupPIN.value.trim();
 
-    // If no registration found
-    if (!savedEmail || !savedPassword) {
-      alert("You must register first before logging in.");
-      window.location.href = "index.html"; // registration page is index now
-      return;
+    if (!username || !pin) {
+        showMessage(signUpMessage, "error", "Please enter both username and PIN.");
+        return;
     }
 
-    // Correct login
-    if (email === savedEmail && password === savedPassword) {
-      alert("Login successful! Redirecting to Home Page...");
-      window.location.href = "home.html";
+    if (localStorage.getItem(username)) {
+        showMessage(signUpMessage, "error", "Username already exists. Choose another.");
+        return;
+    }
+
+    localStorage.setItem(username, pin);
+    showMessage(signUpMessage, "success", "Account created! You can now sign in.");
+    signupUsername.value = "";
+    signupPIN.value = "";
+});
+
+// Sign In logic
+signInBtn.addEventListener("click", () => {
+    const username = signinUsername.value.trim();
+    const pin = signinPIN.value.trim();
+
+    if (!username || !pin) {
+        showMessage(signInMessage, "error", "Please enter both username and PIN.");
+        return;
+    }
+
+    const storedPIN = localStorage.getItem(username);
+
+    if (storedPIN && storedPIN === pin) {
+        welcomeUsername.textContent = username;
+        switchView("welcome");
     } else {
-      alert("Incorrect email or password. Try again.");
+        showMessage(signInMessage, "error", "Username or PIN not found. Please sign up.");
+        switchView("signUp");
     }
-  });
+
+    signinUsername.value = "";
+    signinPIN.value = "";
+});
+
+// Utility functions
+function switchView(view) {
+    signUpView.classList.remove("active");
+    signInView.classList.remove("active");
+    welcomeView.classList.remove("active");
+
+    if (view === "signUp") signUpView.classList.add("active");
+    if (view === "signIn") signInView.classList.add("active");
+    if (view === "welcome") welcomeView.classList.add("active");
+
+    // Clear messages
+    signUpMessage.style.display = "none";
+    signInMessage.style.display = "none";
 }
-// Pages that require registration/login
-const protectedPages = ["home.html", "Physics.html", "Biology.html", "Chemistry.html"];
 
-// Only run this check on protected pages
-if (protectedPages.some(page => window.location.pathname.includes(page))) {
-    let userEmail = localStorage.getItem("userEmail");
-    if (!userEmail) {
-        alert("You must register first!");
-        window.location.href = "index.html"; // registration page
-    }
+function showMessage(element, type, text) {
+    element.className = `message-box ${type}`;
+    element.textContent = text;
 }
-
-
