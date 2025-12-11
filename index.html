@@ -1,60 +1,647 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
-  <title>Register</title>
-  <link href="style.css" rel="stylesheet" type="text/css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduima - Login & Register</title>
+    
+    <!-- Bootstrap 3.4.1 (As requested) -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    
+    <!-- Custom Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Sedan:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS STYLES (Consolidated here to fix the display issues) -->
+    <style>
+        /* ===== Base and Global Styles ===== */
+        :root {
+            --primary-color: #5C677D; 
+            --secondary-color: #10B981;
+            --background-color: pink;
+            --card-background: #FFFFFF;
+            --text-color: #1F2937;
+            --border-radius: 12px;
+            --shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Sedan', serif;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        body {
+            background-color: var(--background-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ===== App Container ===== */
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            margin: auto;
+            background-color: var(--card-background);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.5s forwards;
+            position: relative; /* Ensure containment */
+        }
+
+        /* ===== Navbar ===== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            background-color: var(--card-background);
+            color: var(--text-color);
+            border-bottom: 1px solid #f1f1f1;
+            border-top-left-radius: var(--border-radius);
+            border-top-right-radius: var(--border-radius);
+            text-align: center;
+            margin-bottom: 0; /* Bootstrap override */
+            border-radius: 0; /* Bootstrap override */
+        }
+
+        .navbar h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        .navbar button {
+            background-color: var(--primary-color);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color var(--transition-speed);
+        }
+
+        .navbar button:hover {
+            background-color: #4A5568;
+        }
+
+        /* ===== Footer ===== */
+        .footer-text {
+            width: 100%;
+            padding: 20px 0 5px 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #9CA3AF;
+            margin-top: auto;
+        }
+
+        /* ===== View Management (Critical for fixing the "Stacking" issue) ===== */
+        .view-wrapper {
+            padding: 30px;
+            min-height: 450px; /* Ensure enough height for forms */
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .view {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease-in-out;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--card-background); /* Ensures views cover each other */
+            z-index: 0;
+        }
+
+        .view.active {
+            opacity: 1;
+            pointer-events: all;
+            z-index: 10;
+        }
+
+        .view-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            justify-content: center;
+        }
+
+        .view-header h2 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: var(--text-color);
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            color: var(--primary-color);
+            transition: transform 0.2s;
+            display: flex;
+        }
+
+        .back-btn svg {
+            width: 28px;
+            height: 28px;
+            stroke-width: 2.5;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-3px);
+            opacity: 0.8;
+        }
+
+        /* ===== Forms & Inputs ===== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        input[type="email"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+            height: auto; /* Bootstrap override */
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(92, 103, 125, 0.2);
+        }
+
+        /* ===== Buttons ===== */
+        .btn {
+            width: 100%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color var(--transition-speed), transform 0.1s;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #4A5568;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #f3f4f6;
+            color: var(--primary-color);
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e5e7eb;
+            color: var(--primary-color);
+        }
+
+        .switch-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #6B7280;
+        }
+
+        .switch-link {
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        /* ===== Welcome View ===== */
+        .welcome-view {
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .welcome-view h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .welcome-view p {
+            color: #6B7280;
+            margin-bottom: 30px;
+        }
+
+        /* ===== Content View ===== */
+        .content-view {
+            text-align: center;
+        }
+
+        .content-view h2 {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        .content-view p {
+            color: #6B7280;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* ===== Messages & Animations ===== */
+        .message-box {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            text-align: center;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: opacity 0.3s, max-height 0.3s;
+        }
+
+        .message-box.error {
+            background-color: #FEE2E2;
+            color: #EF4444;
+            border: 1px solid #FCA5A5;
+        }
+
+        .message-box.success {
+            background-color: #D1FAE5;
+            color: #059669;
+            border: 1px solid #A7F3D0;
+        }
+
+        .message-box.visible {
+            opacity: 1;
+            max-height: 100px;
+            padding: 15px;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: none;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Fix */
+        @media (max-width: 480px) {
+            .app-container {
+                border-radius: 0;
+                box-shadow: none;
+                min-height: 100vh;
+            }
+            body { padding: 0; }
+        }
+    </style>
 </head>
 <body>
 
-<header>
-  <div class="navbar">
-    <div class="dropdown">
-      <button class="dropbtn">Login/Register</button>
-      <div class="dropdown-content">
-        <a href="index.html">Register</a>
-        <a href="login.html">Login</a>
-      </div>
+    <!-- Required Bootstrap/JQuery Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <div class="app-container" id="appContainer">
+        <!-- The top navigation bar -->
+        <div class="navbar">
+            <h1 id="appTitle">Eduima</h1>
+            <button id="logoutBtn" style="display:none;">Logout</button>
+        </div>
+
+        <div class="view-wrapper">
+            <!-- 1. INITIAL LOADER SCREEN -->
+            <div id="loadingIndicator" class="view active" style="text-align: center; justify-content: center;">
+                <div class="loader" style="display: block;"></div>
+                <p style="margin-top: 15px; color: #6B7280;">Initializing application...</p>
+            </div>
+
+            <!-- 2. WELCOME/CHOICE SCREEN -->
+            <div id="welcomeView" class="view welcome-view">
+                <h2>Welcome to Eduima!</h2>
+                <p>Your journey into the world of science starts here. Please choose an option to continue.</p>
+                <button type="button" class="btn btn-primary" data-target="loginView">I have an account (Login)</button>
+                <button type="button" class="btn btn-secondary" data-target="registerView">I'm new here (Register)</button>
+                <div class="footer-text">
+                    User ID: <span id="welcomeUserId">N/A</span>
+                </div>
+            </div>
+
+            <!-- 3. LOGIN VIEW -->
+            <div id="loginView" class="view">
+                <div class="view-header">
+                    <button class="back-btn" data-target="welcomeView">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    </button>
+                    <h2>Log In</h2>
+                </div>
+                <div id="loginMessage" class="message-box"></div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Minimum 6 characters" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="loginSubmitBtn">Log In</button>
+                </form>
+                <div class="switch-text">
+                    Need to sign up? <span class="switch-link" data-target="registerView">Register Here</span>
+                </div>
+                <div class="footer-text">
+                    User ID: <span id="currentUserId">N/A</span>
+                </div>
+            </div>
+
+            <!-- 4. REGISTER VIEW -->
+            <div id="registerView" class="view">
+                <div class="view-header">
+                    <button class="back-btn" data-target="welcomeView">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                    </button>
+                    <h2>Register Account</h2>
+                </div>
+                <div id="registerMessage" class="message-box"></div>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+                        <input type="email" id="registerEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" placeholder="Minimum 6 characters" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerGender">Gender</label>
+                        <select id="registerGender" required>
+                            <option value="" disabled selected>Select your gender</option>
+                            <option value="female">Female</option>
+                            <option value="male">Male</option>
+                            <option value="non-binary">Non-binary</option>
+                            <option value="prefer-not-say">Prefer not to say</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="registerSubmitBtn">Register</button>
+                </form>
+                <div class="switch-text">
+                    Already registered? <span class="switch-link" data-target="loginView">Log In</span>
+                </div>
+                <div class="footer-text">
+                    User ID: <span id="registerUserId">N/A</span>
+                </div>
+            </div>
+
+            <!-- 5. MAIN CONTENT VIEW -->
+            <div id="contentView" class="view content-view">
+                <h2>The World of Science Awaits!</h2>
+                <h3>Welcome, <span id="welcomeEmail">User</span>!</h3>
+                <p>You have successfully logged in to the Eduima App. This is where your exciting science learning content would be.</p>
+                <p>Your profile data (Gender: <span id="profileGender">N/A</span>) is loaded from the database.</p>
+                <div class="footer-text" style="padding-top: 100px;">
+                    <p>To secure your progress, click the Logout button above.</p>
+                </div>
+            </div>
+
+        </div>
     </div>
-    <a href="home.html">Home</a>
-    <a href="Physics.html">Physics</a>
-    <a href="Biology.html">Biology</a>
-    <a href="Chemistry.html">Chemistry</a>
-  </div>
-</header>
 
-<main>
-  <div id="form">
-    <form id="registerForm">
-      <fieldset>
-        <legend>Registration form</legend>
+    <script type="module">
+        // ===============================================
+        // FIREBASE IMPORTS AND LOGIC
+        // ===============================================
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        <label for="regName">Name:</label><br>
-        <input type="text" id="regName" required><br><br>
+        // Global variables provided by environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
 
-        <label for="regEmail">Email id:</label><br>
-        <input type="email" id="regEmail" required><br><br>
+        let app, auth, db, currentUserId = null;
+        let initialAuthCheckDone = false;
 
-        <label for="regPassword">Password:</label><br>
-        <input type="password" id="regPassword" required><br><br>
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
 
-        <label>Select your gender</label><br>
-        <input type="radio" name="gender" value="Female" required> Female<br>
-        <input type="radio" name="gender" value="Male" required> Male<br><br>
+            if (initialAuthToken) {
+                signInWithCustomToken(auth, initialAuthToken).catch(e => { console.error(e); signInAnonymously(auth); });
+            } else {
+                signInAnonymously(auth);
+            }
+        } catch (error) {
+            console.error("Firebase Init Error:", error);
+            document.getElementById('loadingIndicator').innerHTML = '<p style="color:red">Error initializing app.</p>';
+        }
 
-        <input type="submit" value="Register">
-      </fieldset>
-    </form>
-  </div>
-</main>
+        const views = {
+            'loadingIndicator': document.getElementById('loadingIndicator'),
+            'welcomeView': document.getElementById('welcomeView'),
+            'loginView': document.getElementById('loginView'),
+            'registerView': document.getElementById('registerView'),
+            'contentView': document.getElementById('contentView')
+        };
+        const logoutBtn = document.getElementById('logoutBtn');
 
-<footer>
-  <div class="footer">
-    <p>All rights reserved by <i>Imani Kabuchi</i></p>
-  </div>
-</footer>
+        function switchView(viewId) {
+            const wrapper = document.querySelector('.view-wrapper');
+            const targetView = views[viewId];
+            
+            // Set height for smooth transition
+            if (targetView) wrapper.style.height = targetView.offsetHeight + 'px';
 
-<script src="script.js"></script>
+            Object.values(views).forEach(view => view.classList.remove('active'));
+            if (views[viewId]) views[viewId].classList.add('active');
+
+            logoutBtn.style.display = (viewId === 'contentView') ? 'block' : 'none';
+        }
+
+        function displayMessage(elementId, message, type) {
+            const msgBox = document.getElementById(elementId);
+            msgBox.textContent = message;
+            msgBox.className = `message-box visible ${type}`;
+            setTimeout(() => { msgBox.className = 'message-box'; msgBox.textContent = ''; }, 5000);
+        }
+
+        // --- FIRESTORE FUNCTIONS ---
+        function getUserProfileDocRef(uid) {
+            return doc(db, 'artifacts', appId, 'users', uid, 'profiles', 'profile');
+        }
+
+        async function saveUserProfile(uid, email, gender) {
+            if (!uid) return;
+            try {
+                await setDoc(getUserProfileDocRef(uid), { email, gender, registeredAt: new Date().toISOString() });
+            } catch (e) { console.error("Error saving profile:", e); }
+        }
+
+        async function loadUserProfile(uid) {
+            if (!uid) return;
+            try {
+                const docSnap = await getDoc(getUserProfileDocRef(uid));
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    document.getElementById('profileGender').textContent = data.gender || 'N/A';
+                    document.getElementById('welcomeEmail').textContent = data.email || 'User';
+                }
+            } catch (e) { console.error("Error loading profile:", e); }
+        }
+
+        // --- HANDLERS ---
+        async function handleRegister(e) {
+            e.preventDefault();
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const gender = document.getElementById('registerGender').value;
+            const btn = document.getElementById('registerSubmitBtn');
+            const originalText = btn.textContent;
+            
+            btn.disabled = true; btn.textContent = 'Processing...';
+
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await saveUserProfile(cred.user.uid, email, gender);
+                displayMessage('registerMessage', 'Success! Redirecting...', 'success');
+            } catch (error) {
+                let msg = "Registration failed.";
+                if (error.code === 'auth/email-already-in-use') msg = "Email already in use. Please login.";
+                else if (error.code === 'auth/weak-password') msg = "Password too weak.";
+                displayMessage('registerMessage', msg, 'error');
+                if (error.code === 'auth/email-already-in-use') setTimeout(() => switchView('loginView'), 2000);
+            } finally {
+                btn.disabled = false; btn.textContent = originalText;
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const btn = document.getElementById('loginSubmitBtn');
+            const originalText = btn.textContent;
+
+            btn.disabled = true; btn.textContent = 'Processing...';
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                displayMessage('loginMessage', 'Login successful!', 'success');
+            } catch (error) {
+                let msg = "Login failed.";
+                if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password') msg = "Incorrect email or password.";
+                else if (error.code === 'auth/user-not-found') {
+                    msg = "Account not found. Redirecting to register...";
+                    setTimeout(() => switchView('registerView'), 2000);
+                }
+                displayMessage('loginMessage', msg, 'error');
+            } finally {
+                btn.disabled = false; btn.textContent = originalText;
+            }
+        }
+
+        async function handleLogout() {
+            await signOut(auth);
+            switchView('welcomeView');
+        }
+
+        // --- AUTH STATE ---
+        onAuthStateChanged(auth, async (user) => {
+            views.loadingIndicator.classList.remove('active');
+
+            // Force logout on first load for preview experience
+            if (!initialAuthCheckDone && user) {
+                console.log("Forcing initial logout for preview...");
+                initialAuthCheckDone = true;
+                await signOut(auth);
+                return;
+            }
+            initialAuthCheckDone = true;
+
+            if (user && !user.isAnonymous) {
+                currentUserId = user.uid;
+                document.getElementById('currentUserId').textContent = user.uid;
+                loadUserProfile(user.uid);
+                switchView('contentView');
+            } else {
+                switchView('welcomeView');
+            }
+        });
+
+        // --- LISTENERS ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            logoutBtn.addEventListener('click', handleLogout);
+
+            // Handle navigation clicks
+            document.querySelectorAll('.switch-link, .btn, .back-btn').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    const target = e.target.closest('[data-target]');
+                    if (target) switchView(target.getAttribute('data-target'));
+                });
+            });
+        });
+    </script>
 </body>
 </html>
