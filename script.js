@@ -161,3 +161,32 @@ window.addEventListener("load", updateNavbar);
 
 // Update on sign in (already covered above)
 // Update on logout (already covered above)
+window.addEventListener("DOMContentLoaded", () => {
+    // 1. ALWAYS check the navbar first
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    const signOutLink = document.getElementById("navbarSignOut");
+
+    if (signOutLink) {
+        if (loggedInUser) {
+            signOutLink.style.display = "inline-block";
+            console.log("User detected: Showing Sign Out");
+        } else {
+            signOutLink.style.display = "none";
+            console.log("No user: Hiding Sign Out");
+        }
+    }
+
+    // 2. Wrap the login-page-specific code in a safety check
+    try {
+        const welcomeUsername = document.getElementById("welcomeUsername");
+        if (loggedInUser && welcomeUsername) {
+            welcomeUsername.textContent = loggedInUser;
+            // Only call switchView if the function and views exist
+            if (typeof switchView === "function" && document.getElementById("welcomeView")) {
+                switchView("welcome");
+            }
+        }
+    } catch (error) {
+        console.log("Not on the login page; skipping login view logic.");
+    }
+});
