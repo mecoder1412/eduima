@@ -14,6 +14,10 @@ const goToSignIn = document.getElementById("goToSignIn");
 const goToSignUp = document.getElementById("goToSignUp");
 const logoutBtn = document.getElementById("logoutBtn");
 
+// Navbar buttons
+const navbarLogin = document.getElementById("navbarLogin");
+const navbarSignOut = document.getElementById("navbarSignOut");
+
 // Inputs
 const signupUsername = document.getElementById("signupUsername");
 const signupPIN = document.getElementById("signupPIN");
@@ -23,17 +27,45 @@ const signinPIN = document.getElementById("signinPIN");
 // Welcome
 const welcomeUsername = document.getElementById("welcomeUsername");
 
-// Switch views
-goToSignIn.addEventListener("click", () => switchView("signIn"));
-goToSignUp.addEventListener("click", () => switchView("signUp"));
-logoutBtn.addEventListener("click", () => {
+// Check login state on page load
+window.addEventListener("DOMContentLoaded", () => {
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    if (loggedInUser) {
+        // If user is logged in
+        showNavbarLoggedIn();
+        if (welcomeUsername) welcomeUsername.textContent = loggedInUser;
+        switchView("welcome");
+    } else {
+        // If no user logged in
+        showNavbarLoggedOut();
+        switchView("signUp");
+    }
+
+    // Add safe Sign Out handling even if navbarSignOut doesn't exist
+    if (navbarSignOut) {
+        navbarSignOut.addEventListener("click", () => {
+            localStorage.removeItem("loggedInUser");
+            updateNavbar();
+            window.location.href = "home.html"; // redirect after sign out
+        });
+    }
+});
+
+// Switch views buttons
+if (goToSignIn) goToSignIn.addEventListener("click", () => switchView("signIn"));
+if (goToSignUp) goToSignUp.addEventListener("click", () => switchView("signUp"));
+
+// Logout button
+if (logoutBtn) logoutBtn.addEventListener("click", () => {
+    localStorage.removeItem("loggedInUser");
+    showNavbarLoggedOut();
     switchView("signUp");
-    signinUsername.value = "";
-    signinPIN.value = "";
+    if (signinUsername) signinUsername.value = "";
+    if (signinPIN) signinPIN.value = "";
 });
 
 // Sign Up logic
-signUpBtn.addEventListener("click", () => {
+if (signUpBtn) signUpBtn.addEventListener("click", () => {
     const username = signupUsername.value.trim();
     const pin = signupPIN.value.trim();
 
@@ -54,7 +86,7 @@ signUpBtn.addEventListener("click", () => {
 });
 
 // Sign In logic
-signInBtn.addEventListener("click", () => {
+if (signInBtn) signInBtn.addEventListener("click", () => {
     const username = signinUsername.value.trim();
     const pin = signinPIN.value.trim();
 
@@ -66,33 +98,69 @@ signInBtn.addEventListener("click", () => {
     const storedPIN = localStorage.getItem(username);
 
     if (storedPIN && storedPIN === pin) {
-        welcomeUsername.textContent = username;
+        localStorage.setItem("loggedInUser", username); // Set login state
+        if (welcomeUsername) welcomeUsername.textContent = username;
+        showNavbarLoggedIn();
         switchView("welcome");
+        updateNavbar();
     } else {
         showMessage(signInMessage, "error", "Username or PIN not found. Please sign up.");
         switchView("signUp");
     }
 
-    signinUsername.value = "";
-    signinPIN.value = "";
+    if (signinUsername) signinUsername.value = "";
+    if (signinPIN) signinPIN.value = "";
 });
 
 // Utility functions
-function switchView(view) {
-    signUpView.classList.remove("active");
-    signInView.classList.remove("active");
-    welcomeView.classList.remove("active");
 
-    if (view === "signUp") signUpView.classList.add("active");
-    if (view === "signIn") signInView.classList.add("active");
-    if (view === "welcome") welcomeView.classList.add("active");
+function switchView(view) {
+    if (signUpView) signUpView.classList.remove("active");
+    if (signInView) signInView.classList.remove("active");
+    if (welcomeView) welcomeView.classList.remove("active");
+
+    if (view === "signUp" && signUpView) signUpView.classList.add("active");
+    if (view === "signIn" && signInView) signInView.classList.add("active");
+    if (view === "welcome" && welcomeView) welcomeView.classList.add("active");
 
     // Clear messages
-    signUpMessage.style.display = "none";
-    signInMessage.style.display = "none";
+    if (signUpMessage) signUpMessage.style.display = "none";
+    if (signInMessage) signInMessage.style.display = "none";
 }
 
 function showMessage(element, type, text) {
-    element.className = `message-box ${type}`;
-    element.textContent = text;
+    if (element) {
+        element.className = `message-box ${type}`;
+        element.textContent = text;
+        element.style.display = "block";
+    }
 }
+
+// Navbar state functions
+function showNavbarLoggedIn() {
+    if (navbarLogin) navbarLogin.style.display = "none";
+    if (navbarSignOut) navbarSignOut.style.display = "inline-block";
+}
+
+function showNavbarLoggedOut() {
+    if (navbarLogin) navbarLogin.style.display = "inline-block";
+    if (navbarSignOut) navbarSignOut.style.display = "none";
+}
+
+// Function to update navbar based on login state
+function updateNavbar() {
+    if (!navbarSignOut) return;
+    const loggedInUser = localStorage.getItem("loggedInUser");
+
+    if (loggedInUser) {
+        navbarSignOut.style.display = "inline-block"; // show sign out
+    } else {
+        navbarSignOut.style.display = "none"; // hide sign out
+    }
+}
+
+// Call it when the page loads
+window.addEventListener("load", updateNavbar);
+
+// Update on sign in (already covered above)
+// Update on logout (already covered above)
