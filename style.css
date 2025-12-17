@@ -5,8 +5,21 @@ html {
 
 .navbar {
   text-align: center;
+  background-color: #e0f2fe; /* Light blue background */
+  padding: 20px 0;
+  border-bottom: 2px solid #0284c7; /* Adds a nice line under the menu */
+  width: 100%;
+}
+#navbarSignOut {
+  color: #d9534f !important; /* A red color so it stands out */
+  font-weight: bold;
+  display: none; /* JavaScript will change this to inline-block */
 }
 
+#navbarSignOut:hover {
+  color: #c9302c !important;
+  text-decoration: underline;
+}
 .navbar a {
   text-decoration: none;
   /* Removes underline */

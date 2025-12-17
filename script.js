@@ -162,31 +162,21 @@ window.addEventListener("load", updateNavbar);
 // Update on sign in (already covered above)
 // Update on logout (already covered above)
 window.addEventListener("DOMContentLoaded", () => {
-    // 1. ALWAYS check the navbar first
-    const loggedInUser = localStorage.getItem("loggedInUser");
-    const signOutLink = document.getElementById("navbarSignOut");
+    console.log("Script started..."); // Check 1
 
-    if (signOutLink) {
-        if (loggedInUser) {
-            signOutLink.style.display = "inline-block";
-            console.log("User detected: Showing Sign Out");
+    const user = localStorage.getItem("loggedInUser");
+    const btn = document.getElementById("navbarSignOut");
+
+    console.log("User in storage:", user); // Check 2
+    console.log("Button found in HTML:", btn ? "Yes" : "No"); // Check 3
+
+    if (btn) {
+        if (user) {
+            btn.setAttribute("style", "display: inline-block !important; color: red;"); 
+            console.log("Attempting to show button now.");
         } else {
-            signOutLink.style.display = "none";
-            console.log("No user: Hiding Sign Out");
+            btn.style.display = "none";
+            console.log("No user found, keeping button hidden.");
         }
-    }
-
-    // 2. Wrap the login-page-specific code in a safety check
-    try {
-        const welcomeUsername = document.getElementById("welcomeUsername");
-        if (loggedInUser && welcomeUsername) {
-            welcomeUsername.textContent = loggedInUser;
-            // Only call switchView if the function and views exist
-            if (typeof switchView === "function" && document.getElementById("welcomeView")) {
-                switchView("welcome");
-            }
-        }
-    } catch (error) {
-        console.log("Not on the login page; skipping login view logic.");
     }
 });
