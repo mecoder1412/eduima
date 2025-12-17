@@ -23,7 +23,7 @@
         <a href="Physics.html">Physics</a>
         <a href="Biology.html">Biology</a>
         <a href="Chemistry.html">Chemistry</a>
-        <a href="signout.html">Sign Out</a>
+          <a id="navbarSignOut" href="signout.html">Sign Out</a>
         <img src="EDUIMA.jpg" height="75" width="75" style="float: left;">
       </div>
 
@@ -152,6 +152,10 @@
     <p>All rights reserved by <i>Imani Kabuchi</i></p>
   </div>
 </footer>
-<script src="script.js"></script>
+<script>
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "home.html"; // redirect to home after logout
+</script>
+
 </body>
 </html>

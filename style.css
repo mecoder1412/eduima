@@ -12,7 +12,7 @@ html {
   /* Removes underline */
   color: #0a3a57; /* updated to match login/logout theme */
   /* Black text */
-  font-size: 100px;
+  font-size: 25px;
   margin: 10px;
   padding: 14px;
 }
@@ -446,4 +446,4 @@ input[type=submit]:hover {
 /* Change the background color of the dropdown button when the dropdown content is shown */
 .dropdown:hover .dropbtn {
   background-color: #0369a1; /* darker primary blue */
-}
+}                        

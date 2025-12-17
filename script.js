@@ -41,13 +41,10 @@ window.addEventListener("DOMContentLoaded", () => {
         switchView("signUp");
     }
 
-    // Add safe Sign Out handling even if navbarSignOut doesn't exist
+    // CORRECTED: Remove click listener; navbar link points to signout.html
+    // No JS needed here for logout, signout.html will handle removing loggedInUser
     if (navbarSignOut) {
-        navbarSignOut.addEventListener("click", () => {
-            localStorage.removeItem("loggedInUser");
-            updateNavbar();
-            window.location.href = "home.html"; // redirect after sign out
-        });
+        navbarSignOut.href = "signout.html"; // ensure it points to your signout page
     }
 });
 
@@ -113,7 +110,6 @@ if (signInBtn) signInBtn.addEventListener("click", () => {
 });
 
 // Utility functions
-
 function switchView(view) {
     if (signUpView) signUpView.classList.remove("active");
     if (signInView) signInView.classList.remove("active");
@@ -154,6 +150,7 @@ function updateNavbar() {
 
     if (loggedInUser) {
         navbarSignOut.style.display = "inline-block"; // show sign out
+        navbarSignOut.href = "signout.html"; // ensure it points to signout page
     } else {
         navbarSignOut.style.display = "none"; // hide sign out
     }
