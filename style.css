@@ -26,7 +26,7 @@ html, body {
 .navbar a {
   text-decoration: none !important;
   color: #0a3a57 !important;
-  font-size: 100px !important; /* Fixed from 100px to 18px */
+  font-size: 30px !important; /* Fixed from 100px to 18px */
   margin: 0 15px !important;
   padding: 10px !important;
   transition: 0.3s;
