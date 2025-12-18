@@ -40,8 +40,15 @@ function showMessage(element, type, text) {
 function updateNavbar() {
     const loggedInUser = localStorage.getItem("loggedInUser");
     const signOutLink = document.getElementById("navbarSignOut");
+
     if (signOutLink) {
-        signOutLink.style.display = loggedInUser ? "inline-block" : "none";
+        // If there is a user logged in, show the Sign Out link
+        if (loggedInUser) {
+            signOutLink.style.display = "inline-block";
+        } else {
+            // If no user is logged in, hide the link
+            signOutLink.style.display = "none";
+        }
     }
 }
 
@@ -55,11 +62,13 @@ window.addEventListener("DOMContentLoaded", () => {
     updateNavbar();
 
     // Handle Login Page Views (only if they exist on the current page)
-    if (loggedInUser) {
-        if (welcomeUsername) welcomeUsername.textContent = loggedInUser;
-        if (welcomeView) switchView("welcome");
-    } else {
-        if (signUpView) switchView("signUp");
+    if (signUpView || signInView || welcomeView) {
+        if (loggedInUser) {
+            if (welcomeUsername) welcomeUsername.textContent = loggedInUser;
+            switchView("welcome");
+        } else {
+            switchView("signUp");
+        }
     }
 });
 
@@ -112,5 +121,28 @@ if (signInBtn) signInBtn.addEventListener("click", () => {
 if (logoutBtn) logoutBtn.addEventListener("click", () => {
     localStorage.removeItem("loggedInUser");
     updateNavbar();
-    switchView("signUp");
+    if (signUpView) {
+        switchView("signUp");
+    } else {
+        window.location.href = "index.html";
+    }
 });
+
+// Logic for the actual Sign Out confirmation page (signout.html)
+function confirmLogout() {
+    const msg = document.getElementById('byeMessage');
+    if (msg) msg.style.display = 'block';
+
+    // Clear the correct key
+    localStorage.removeItem("loggedInUser"); 
+
+    // Delay redirect so user can read message (2.5 seconds)
+    setTimeout(() => {
+        window.location.href = "index.html"; // redirect to login page
+    }, 2500);
+}
+
+// Global function for the "No" button on the Sign Out page
+function goHome() {
+    window.location.href = "home.html";
+}

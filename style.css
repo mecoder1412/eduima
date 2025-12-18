@@ -10,15 +10,18 @@ html {
   border-bottom: 2px solid #0284c7; /* Adds a nice line under the menu */
   width: 100%;
 }
+/* This makes the Sign Out link visible and red */
 #navbarSignOut {
-  color: #d9534f !important; /* A red color so it stands out */
+  color: #d9534f !important; 
   font-weight: bold;
-  display: none; /* JavaScript will change this to inline-block */
+  display: inline-block; 
 }
 
+/* This adds the hover effect specifically for Sign Out */
 #navbarSignOut:hover {
   color: #c9302c !important;
   text-decoration: underline;
+  background-color: transparent; /* Ensures it doesn't turn white like others */
 }
 .navbar a {
   text-decoration: none;
@@ -34,7 +37,10 @@ html {
   color: white;
   /* White when hovering */
 }
-
+.navbar img {
+  vertical-align: middle;
+  margin-right: 20px;
+}
 body {
   font-family: Sedan;
   background-color: #f0f7ff; /* updated to match login/logout background */
