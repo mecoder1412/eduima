@@ -37,16 +37,17 @@ function showMessage(element, type, text) {
     }
 }
 
+// This function controls if "Sign Out" appears in the menu
 function updateNavbar() {
     const loggedInUser = localStorage.getItem("loggedInUser");
     const signOutLink = document.getElementById("navbarSignOut");
 
     if (signOutLink) {
-        // If there is a user logged in, show the Sign Out link
         if (loggedInUser) {
+            // User is logged in: Show the link
             signOutLink.style.display = "inline-block";
         } else {
-            // If no user is logged in, hide the link
+            // User is logged out: Hide the link
             signOutLink.style.display = "none";
         }
     }
@@ -54,14 +55,13 @@ function updateNavbar() {
 
 // --- Event Listeners & Logic ---
 
-// Run this on every page load
 window.addEventListener("DOMContentLoaded", () => {
     const loggedInUser = localStorage.getItem("loggedInUser");
 
-    // Update navbar visibility immediately
+    // Always update the navbar visibility first
     updateNavbar();
 
-    // Handle Login Page Views (only if they exist on the current page)
+    // Handle Login/Signup page views
     if (signUpView || signInView || welcomeView) {
         if (loggedInUser) {
             if (welcomeUsername) welcomeUsername.textContent = loggedInUser;
@@ -72,7 +72,6 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-// Navigation between Sign In/Sign Up
 if (goToSignIn) goToSignIn.addEventListener("click", () => switchView("signIn"));
 if (goToSignUp) goToSignUp.addEventListener("click", () => switchView("signUp"));
 
@@ -103,7 +102,7 @@ if (signInBtn) signInBtn.addEventListener("click", () => {
     const storedPIN = localStorage.getItem(username);
 
     if (storedPIN && storedPIN === pin) {
-        localStorage.setItem("loggedInUser", username); // Set session
+        localStorage.setItem("loggedInUser", username); 
         updateNavbar();
 
         if (welcomeView) {
@@ -117,7 +116,7 @@ if (signInBtn) signInBtn.addEventListener("click", () => {
     }
 });
 
-// Home page Logout button (if applicable)
+// Sidebar/Button Logout (Generic)
 if (logoutBtn) logoutBtn.addEventListener("click", () => {
     localStorage.removeItem("loggedInUser");
     updateNavbar();
@@ -127,22 +126,3 @@ if (logoutBtn) logoutBtn.addEventListener("click", () => {
         window.location.href = "index.html";
     }
 });
-
-// Logic for the actual Sign Out confirmation page (signout.html)
-function confirmLogout() {
-    const msg = document.getElementById('byeMessage');
-    if (msg) msg.style.display = 'block';
-
-    // Clear the correct key
-    localStorage.removeItem("loggedInUser"); 
-
-    // Delay redirect so user can read message (2.5 seconds)
-    setTimeout(() => {
-        window.location.href = "index.html"; // redirect to login page
-    }, 2500);
-}
-
-// Global function for the "No" button on the Sign Out page
-function goHome() {
-    window.location.href = "home.html";
-}

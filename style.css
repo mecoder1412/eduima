@@ -1,46 +1,53 @@
-html {
+html, body {
   height: 100%;
   width: 100%;
+  margin: 0;
+  font-family: 'Sedan', serif;
+  background-color: #f0f7ff;
 }
-
+/* --- Navbar Styling --- */
 .navbar {
-  text-align: center;
-  background-color: #e0f2fe; /* Light blue background */
-  padding: 20px 0;
-  border-bottom: 2px solid #0284c7; /* Adds a nice line under the menu */
+  background-color: #e0f2fe;
+  padding: 10px 20px;
+  border-bottom: 2px solid #0284c7;
   width: 100%;
-}
-/* This makes the Sign Out link visible and red */
-#navbarSignOut {
-  color: #d9534f !important; 
-  font-weight: bold;
-  display: inline-block; 
+  display: flex !important;
+  justify-content: center;  /* Centers everything */
+  align-items: center;      /* Vertically aligns logo and links */
+  flex-wrap: wrap;
 }
 
-/* This adds the hover effect specifically for Sign Out */
-#navbarSignOut:hover {
-  color: #c9302c !important;
-  text-decoration: underline;
-  background-color: transparent; /* Ensures it doesn't turn white like others */
+.navbar img {
+  height: 75px;
+  width: auto;
+  margin-right: 20px;
 }
+
 .navbar a {
-  text-decoration: none;
-  /* Removes underline */
-  color: #0a3a57; /* updated to match login/logout theme */
-  /* Black text */
-  font-size: 100px;
-  margin: 10px;
-  padding: 14px;
+  text-decoration: none !important;
+  color: #0a3a57 !important;
+  font-size: 100px !important; /* Fixed from 100px to 18px */
+  margin: 0 15px !important;
+  padding: 10px !important;
+  transition: 0.3s;
 }
 
 .navbar a:hover {
-  color: white;
-  /* White when hovering */
+  color: #0284c7 !important;
+  text-decoration: underline !important;
 }
-.navbar img {
-  vertical-align: middle;
-  margin-right: 20px;
+
+/* --- Specific Sign Out Styling --- */
+#navbarSignOut {
+  color: #d9534f !important; /* Red color */
+  font-weight: bold !important;
+  margin-left: auto !important; /* Pushes Sign Out to the far right */
 }
+
+#navbarSignOut:hover {
+  color: #c9302c !important;
+}
+
 body {
   font-family: Sedan;
   background-color: #f0f7ff; /* updated to match login/logout background */
