@@ -6,50 +6,40 @@ html, body {
   background-color: #f0f7ff;
 }
 /* --- Navbar Styling --- */
-.navbar {
-  background-color: #e0f2fe;
-  padding: 10px 20px;
-  border-bottom: 2px solid #0284c7;
-  width: 100%;
+/* --- Navbar Styling --- */
+header .navbar {
+  background-color: #e0f2fe !important;
+  padding: 10px 20px !important;
+  border-bottom: 2px solid #0284c7 !important;
+  width: 100% !important;
   display: flex !important;
-  align-items: center;      /* Keeps logo and links aligned vertically */
-  flex-wrap: nowrap !important; /* Forces everything to stay on one line */
-  overflow: visible !important; /* Ensures nothing is cut off */
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  /* Background-image REMOVED to prevent double-logo flicker */
 }
 
 .navbar img {
   height: 75px;
   width: auto;
   margin-right: 20px;
+  flex-shrink: 0; /* Prevents logo from squishing */
 }
 
-.navbar a {
+header .navbar a {
   text-decoration: none !important;
   color: #0a3a57 !important;
-  font-size: 20px !important;   /* Size adjusted for better fit */
+  font-size: 20px !important;
   margin: 0 10px !important;
-  padding: 5px !important;
-  flex-shrink: 0 !important;    /* THIS PREVENTS DISAPPEARING */
-  transition: 0.3s;
-}
-
-.navbar a:hover {
-  color: #0284c7 !important;
-  text-decoration: underline !important;
-}
-
-/* --- Specific Sign Out Styling --- */
-/* --- Specific Sign Out Styling --- */
-#navbarSignOut {
-  color: #0a3a57 !important;    /* Back to normal color */
-  font-weight: bold !important;
-  margin-left: auto !important; /* Pushes Sign Out to the far right */
   flex-shrink: 0 !important;
 }
-#navbarSignOut:hover {
-  color: #0a3a57 !important;
-}
 
+/* This targets the specific logout link and pushes it to the right */
+header .navbar a.logout-link {
+  margin-left: auto !important;
+  font-weight: bold !important;
+}
+/* This ensures the navbar behaves on all pages */
 body {
   font-family: Sedan;
   background-color: #f0f7ff; /* updated to match login/logout background */
