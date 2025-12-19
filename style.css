@@ -12,9 +12,9 @@ html, body {
   border-bottom: 2px solid #0284c7;
   width: 100%;
   display: flex !important;
-  align-items: center;      
-  flex-wrap: nowrap;        /* Prevents items from jumping to a second line */
-  overflow: hidden;         /* Keeps the navbar tidy */
+  align-items: center;      /* Keeps logo and links aligned vertically */
+  flex-wrap: nowrap !important; /* Forces everything to stay on one line */
+  overflow: visible !important; /* Ensures nothing is cut off */
 }
 
 .navbar img {
@@ -26,9 +26,10 @@ html, body {
 .navbar a {
   text-decoration: none !important;
   color: #0a3a57 !important;
-  font-size: 30px !important; /* Fixed from 100px to 18px */
-  margin: 0 15px !important;
-  padding: 10px !important;
+  font-size: 20px !important;   /* Size adjusted for better fit */
+  margin: 0 10px !important;
+  padding: 5px !important;
+  flex-shrink: 0 !important;    /* THIS PREVENTS DISAPPEARING */
   transition: 0.3s;
 }
 
@@ -40,13 +41,13 @@ html, body {
 /* --- Specific Sign Out Styling --- */
 /* --- Specific Sign Out Styling --- */
 #navbarSignOut {
-  color: #0a3a57 !important; /* Back to normal dark blue */
+  color: #0a3a57 !important;    /* Back to normal color */
   font-weight: bold !important;
-  margin-left: auto !important; /* Pushes it to the right side */
-  flex-shrink: 0 !important;    /* FORCE it to stay visible - no shrinking! */
+  margin-left: auto !important; /* Pushes Sign Out to the far right */
+  flex-shrink: 0 !important;
 }
 #navbarSignOut:hover {
-  color: #c9302c !important;
+  color: #0a3a57 !important;
 }
 
 body {
