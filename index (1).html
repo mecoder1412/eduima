@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduima Science App</title>
+    <link rel="icon" type="image/png" href="EDUIMA.jpg">
+    <style>
+        body {
+            background: #f0f7ff;
+            font-family: "Sedan", serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .app-container {
+            max-width: 420px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .navbar {
+            text-align: center;
+            margin-bottom: 20px;
+    }
+
+        #appTitle {
+            font-size: 32px;
+            color: #0369a1;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        .view-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .view-header h2 {
+            flex-grow: 1;
+            text-align: center;
+            margin: 0;
+            color: #0a3a57;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #0a3a57;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #0a3a57;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 12px;
+        }
+    
+        .btn-primary {
+            width: 100%;
+            background: #0284c7 !important;
+            border-radius: 10px;
+            padding: 10px;
+            border: none;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    
+        .btn-secondary {
+            width: 100%;
+            background: #475569 !important;
+            border-radius: 10px;
+            color: white !important;
+            padding: 10px;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+    
+        .welcome-view h2 {
+            font-weight: 700;
+            color: #0a3a57;
+        }
+    
+        .welcome-view p {
+            color: #475569;
+            margin-bottom: 20px;
+        }
+    
+        .switch-text {
+            margin-top: 15px;
+            text-align: center;
+            color: #64748b;
+        }
+    
+        .switch-link {
+            color: #0284c7;
+            cursor: pointer;
+            font-weight: 600;
+        }
+    
+        .message-box {
+            display: none;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-align: center;
+        }
+    
+        .message-box.success {
+            display: block;
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #34d399;
+        }
+    
+        .message-box.error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #f87171;
+        }
+    
+        #loadingIndicator .loader {
+            margin: 50px auto;
+            border: 5px solid #e2e8f0;
+            border-top: 5px solid #0369a1;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            animation: spin 1s linear infinite;
+        }
+    
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="navbar">
+        <div id="appTitle">Eduima App</div>
+    </div>
+
+    <!-- Welcome View -->
+    <div class="view welcome-view active" id="welcomeView">
+        <h2>Welcome!</h2>
+        <p>Sign in to continue or create a new account to get started.</p>
+        <button class="btn-primary" onclick="showView('loginView')">Sign In</button>
+        <button class="btn-secondary" onclick="showView('signupView')">Sign Up</button>
+    </div>
+
+    <!-- Login View -->
+    <div class="view" id="loginView">
+        <div class="view-header">
+            <button class="back-btn" onclick="showView('welcomeView')">&#8592;</button>
+            <h2>Sign In</h2>
+        </div>
+        <div class="message-box" id="loginMessage"></div>
+        <div class="form-group">
+            <label for="loginUsername">Username</label>
+            <input type="text" id="loginUsername" placeholder="Enter your username">
+        </div>
+        <div class="form-group">
+            <label for="loginPin">Password</label>
+            <input type="password" id="loginPin" placeholder="Enter your Password">
+        </div>
+        <button class="btn-primary" onclick="login()">Sign In</button>
+        <div class="switch-text">
+            Don't have an account? <span class="switch-link" onclick="showView('signupView')">Sign Up</span>
+        </div>
+    </div>
+
+    <!-- Signup View -->
+    <div class="view" id="signupView">
+        <div class="view-header">
+            <button class="back-btn" onclick="showView('welcomeView')">&#8592;</button>
+            <h2>Sign Up</h2>
+        </div>
+        <div class="message-box" id="signupMessage"></div>
+        <div class="form-group">
+            <label for="signupUsername">Username</label>
+            <input type="text" id="signupUsername" placeholder="Choose a username">
+        </div>
+        <div class="form-group">
+            <label for="signupPin">Password</label>
+            <input type="password" id="signupPin" placeholder="Set a you password">
+        </div>
+        <button class="btn-primary" onclick="signup()">Sign Up</button>
+        <div class="switch-text">
+            Already have an account? <span class="switch-link" onclick="showView('loginView')">Sign In</span>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div class="view" id="loadingIndicator">
+        <div class="loader"></div>
+    </div>
+</div>
+
+<script>
+    function showView(viewId) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(viewId).classList.add('active');
+    }
+
+    // Sign up function
+
+    function signup() {
+        const usernameInput = document.getElementById('signupUsername');
+        const pinInput = document.getElementById('signupPin');
+        const messageBox = document.getElementById('signupMessage');
+
+        const username = usernameInput.value;
+        const pin = pinInput.value;
+
+        // Clear inputs immediately
+        usernameInput.value = '';
+        pinInput.value = '';
+
+        if (!username || !pin) {
+            messageBox.className = 'message-box error';
+            messageBox.textContent = 'Please fill in all fields.';
+            return;
+        }
+
+        let users = JSON.parse(localStorage.getItem('users') || '{}');
+
+        if (users[username]) {
+            messageBox.className = 'message-box error';
+            messageBox.textContent = 'Username already exists. Please sign in.';
+
+            setTimeout(() => {
+                showView('loginView');
+            }, 2000);
+        } else {
+            users[username] = pin;
+            localStorage.setItem('users', JSON.stringify(users));
+
+            localStorage.setItem("currentUser", username);
+
+            messageBox.className = 'message-box success';
+            messageBox.textContent = 'Account created successfully! Redirecting...';
+
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 2200);
+        }
+    }
+
+
+    // Login function
+    function login() {
+        const usernameInput = document.getElementById('loginUsername');
+        const pinInput = document.getElementById('loginPin');
+        const messageBox = document.getElementById('loginMessage');
+
+        const username = usernameInput.value;
+        const pin = pinInput.value;
+
+        // Clear inputs immediately
+        usernameInput.value = '';
+        pinInput.value = '';
+
+        let users = JSON.parse(localStorage.getItem('users') || '{}');
+
+        if (users[username] && users[username] === pin) {
+            localStorage.setItem("currentUser", username);
+
+            messageBox.className = 'message-box success';
+            messageBox.textContent = 'Login successful! Redirecting...';
+
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 2200);
+        } else {
+            messageBox.className = 'message-box error';
+            messageBox.textContent = 'Account not found or incorrect password. Please sign up.';
+
+            setTimeout(() => {
+                showView('signupView');
+            }, 2000);
+        }
+    }
+
+
+
+</script>
+</body>
+</html>
