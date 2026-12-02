@@ -1,0 +1,1035 @@
+html,
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  font-family: 'Sedan', serif;
+  background-color: #f0f7ff;
+}
+
+/* --- Navbar Styling --- */
+/* --- Navbar Styling --- */
+header .navbar {
+  background-color: #e0f2fe !important;
+  padding: 10px 20px !important;
+  border-bottom: 2px solid #0284c7 !important;
+  width: 100% !important;
+
+  display: flex !important;
+  align-items: center !important;
+}
+
+header .navbar a {
+  text-decoration: none !important;
+  color: #0a3a57 !important;
+  font-size: 30px !important;
+  /* bigger text */
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-spacer {
+  flex-grow: 1;
+}
+
+/* Reserve space so flex doesn't reflow */
+.logo-box {
+  width: 45px;
+  /* logo width */
+  height: 45px;
+  /* logo height */
+  margin-right: 20px;
+  flex-shrink: 0;
+}
+
+.logo-box img {
+  width: 55px;
+  /* image width */
+  height: 55px;
+  /* image height */
+  object-fit: contain;
+}
+
+/* Center nav links (including Sign Out) */
+.nav-links {
+  display: flex;
+  justify-content: center;
+  flex-grow: 1;
+  gap: 40px;
+  /* more space between links */
+}
+
+header .navbar a:not(:last-child) {
+  margin-right: 0px;
+}
+
+/* --- Section / Scrollable images --- */
+
+
+/* Ensure the text is visible over images */
+.section1 h2,
+.section1 p {
+  color: #0a3a57;
+  text-align: center;
+}
+
+.section1 h2 {
+  text-align: center;
+}
+
+.section1 p {
+  text-align: justify;
+}
+
+/* This ensures the navbar behaves on all pages */
+
+.footer {
+  width: 100%;
+  font-size: 25px;
+  padding: 5px 0;
+  margin-top: 15px;
+  left: 0;
+  bottom: 0;
+  text-align: center;
+  color: #0a3a57;
+  /* updated footer text color */
+}
+
+.learn-more {
+  text-align: center;
+  padding: 15px;
+  background-color: #e0f2fe;
+  /* light blue background */
+}
+
+.learn-more a {
+  background-color: #0284c7;
+  /* primary button color */
+  color: white;
+  padding: 10px 20px;
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.learn-more a:hover {
+  background-color: #0369a1;
+  /* darker blue hover */
+}
+
+.section1 {
+  text-align: center;
+  padding: 60px 100px;
+  background-color: #e0f2fe;
+  color: #0a3a57;
+}
+
+.section1 h2 {
+  font-size: 36px;
+  /* bigger headings */
+  margin-bottom: 20px;
+}
+
+.section1 p {
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: justify;
+  /* centers paragraph */
+}
+
+
+/* Image sections remain unchanged */
+.cover {
+  background-image: url('https://wallup.net/wp-content/uploads/2018/10/04/670080-space-outer-universe-stars-photography-detail-astronomy-nasa-hubble.jpg');
+  height: 400px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.cover2 {
+  background-image: url('https://th.bing.com/th/id/OIP.s-FpVZWvOxxugy0s0M0huQHaEz?rs=1&pid=ImgDetMain');
+  height: 400px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.cover3 {
+  background-image: url('https://online-learning-college.com/wp-content/uploads/2022/05/Magnetism-.jpg');
+  height: 400px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.cover4 {
+  background-image: url('https://arenahanna.files.wordpress.com/2012/04/03-08-heat-energy-xfer.jpg');
+  height: 400px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.cover5 {
+  background-image: url('https://leverageedu.com/blog/wp-content/uploads/2020/04/Reflection-Of-Light-1-1024x640.png');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.pic {
+  background-image: url('https://wallup.net/wp-content/uploads/2018/10/04/670080-space-outer-universe-stars-photography-detail-astronomy-nasa-hubble.jpg');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.pic1 {
+  background-image: url('https://th.bing.com/th/id/R.c4d177385b67011c71135c9ee837eb6d?rik=xLRvoKCCijJlJA&pid=ImgRaw&r=0');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.pic2 {
+  background-image: url('https://th.bing.com/th/id/OIP.nzPe2Gky2lcoPbfw5Hn4JwHaHP?rs=1&pid=ImgDetMain');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.pic3 {
+  background-image: url('https://th.bing.com/th/id/OIP.JH1rr6rC_eU0uI6El_jaBAAAAA?rs=1&pid=ImgDetMain');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.pic4 {
+  background-image: url('https://i5.walmartimages.com/asr/aa6e7be3-1f29-455b-9491-15c39b1acc82_1.3346548bd5e4c5d322ebd92682882089.jpeg');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.modal {
+  display: none;
+  /* Hidden by default */
+  position: fixed;
+  /* Stay in place */
+  z-index: 1;
+  /* Sit on top */
+  left: 0;
+  top: 0;
+  width: 100%;
+  /* Full width */
+  height: 100%;
+  /* Full height */
+  overflow: auto;
+  /* Enable scroll if needed */
+  /* Fallback color */
+  background-color: rgba(0, 0, 0, 0.4);
+  /* semi-transparent black overlay */
+  padding-top: 60px;
+}
+
+/* Modal Content/Box */
+.modal-content {
+  background-color: #f0f7ff;
+  /* modal background to match theme */
+  margin: 5px auto;
+  /* 15% from the top and centered */
+  border: 1px solid #888;
+  width: 80%;
+  /* Could be more or less, depending on screen size */
+}
+
+/* The Close Button */
+.close {
+  /* Position it in the top right corner outside of the modal */
+  position: absolute;
+  right: 25px;
+  top: 0;
+  color: #0a3a57;
+  /* darker blue */
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.c {
+  background-image: url('https://th.bing.com/th/id/R.c2c77b9af1a93bf7e1ce0edeba92dc1e?rik=QNIVijeiAU%2fN1A&pid=ImgRaw&r=0');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.c1 {
+  background-image: url('https://images.fineartamerica.com/images-medium-large-5/234-male-anatomy-pixologicstudioscience-photo-library.jpg');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.c2 {
+  background-image: url('https://th.bing.com/th/id/OIP.gtfpjLdwJ-113QOmhwrWPQHaFS?rs=1&pid=ImgDetMain');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.c3 {
+  background-image: url('https://th.bing.com/th/id/R.dcdf696bed097eb0eeb3a901a44250d8?rik=mV38RuxiLx%2f%2biQ&riu=http%3a%2f%2favignadiagnostics.com%2fcreating-clarity%2fwp-content%2fuploads%2f2022%2f01%2fPathology-is-not-only-about-instant-blood-tests.jpg&ehk=Z%2brdFhj3X4bVNaVf65bF30bi%2feST%2frli4bVL6xMDow0%3d&risl=&pid=ImgRaw&r=015c39b1acc82_1.3346548bd5e4c5d322ebd92682882089.jpeg');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.c3 {
+  background-image: url('https://th.bing.com/th/id/R.dcdf696bed097eb0eeb3a901a44250d8?rik=mV38RuxiLx%2f%2biQ&riu=http%3a%2f%2favignadiagnostics.com%2fcreating-clarity%2fwp-content%2fuploads%2f2022%2f01%2fPathology-is-not-only-about-instant-blood-tests.jpg&ehk=Z%2brdFhj3X4bVNaVf65bF30bi%2feST%2frli4bVL6xMDow0%3d&risl=&pid=ImgRaw&r=015c39b1acc82_1.3346548bd5e4c5d322ebd92682882089.jpeg');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.c4 {
+  background-image: url('https://images.theconversation.com/files/130031/original/image-20160711-9271-wef2ee.jpg?ixlib=rb-1.1.0&q=45&auto=format&w=926&fit=clip');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.c5 {
+  background-image: url('https://biology.mit.edu/wp-content/uploads/2017/12/E.-coli-Bacteria_Credit_NIH.jpeg');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.c6 {
+  background-image: url('https://www.frontiersin.org/files/Articles/809244/fimmu-12-809244-HTML/image_m/fimmu-12-809244-g001.jpg');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.c7 {
+  background-image: url('https://www.thoughtco.com/thmb/pTDTZI1GH12gJr-DEyozAcVOGvA=/1500x1039/filters:fill(auto,1)/genes-DNA-573388755f9b58723d5eb4fd.jpg');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.c8 {
+  background-image: url('https://tse4.mm.bing.net/th/id/OIP.fXy9oPa9ES4csajNZ468WAHaD4?r=0&rs=1&pid=ImgDetMain&o=7&rm=3');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.im {
+  background-image: url('https://th.bing.com/th/id/R.7069c4393cb63a216da6038896122375?rik=1ZwnAWAN%2b9A75A&riu=http%3a%2f%2fstudy.com%2fcimages%2fvideopreview%2f0eqm60c6w8.jpg&ehk=TXuwFk2lHWJm%2baI5v3sr00wEE7Ol%2fTmadFUWHh6u1pY%3d&risl=&pid=ImgRaw&r=0');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.im1 {
+  background-image: url('https://5.imimg.com/data5/GP/IM/GLADMIN-57527388/inorganic-chemistry-500x500.png');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.im2 {
+  background-image: url('https://th.bing.com/th/id/R.c1619c6787647d5cc1ea205e39fd1279?rik=QaxZBwaXVFyk2A&pid=ImgRaw&r=0');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.im3 {
+  background-image: url('https://tse3.mm.bing.net/th/id/OIP.M7pRrq5S2qVQiz2ZqDlCewHaE8?rs=1&pid=ImgDetMain&o=7&rm=3');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.im4 {
+  background-image: url('https://1.bp.blogspot.com/-SfBzkQFwaY8/XYBz1_X8ULI/AAAAAAAAFMk/WS77X4aD30s_hXpLtEpmJFRVG8uxWsHgwCLcBGAsYHQ/s1600/Biology-Biomedical-Science-008-Cropped-990x259.jpg');
+  height: 300px;
+  position: relative;
+  opacity: 0.5;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ... continue the rest exactly as-is, only updating colors for: */
+#form {
+  box-shadow: inset 0 0 15px #0284c7;
+  /* glow updated */
+  width: 500px;
+  margin-left: 400px;
+  margin-top: 50px;
+  font-size: 25px;
+  padding: 20px;
+}
+
+input[type=text],
+input[type=password],
+input[type=email] {
+  width: 300px;
+  height: 20px;
+  border: 1px solid #cbd5e1;
+  /* light gray border to match theme */
+}
+
+input[type=submit] {
+  font-size: 25px;
+  background-color: #0284c7;
+  /* primary blue button */
+  color: white;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #0369a1;
+  /* darker blue hover */
+}
+
+/* Dropdown Button */
+.dropbtn {
+  background-color: #0284c7;
+  color: white;
+  padding: 16px;
+  font-size: 16px;
+  border: none;
+}
+
+/* Dropdown Content (Hidden by Default) */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f0f7ff;
+  /* light blue dropdown */
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+/* Links inside the dropdown */
+.dropdown-content a {
+  color: #0a3a57;
+  /* dark blue links */
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+/* Change color of dropdown links on hover */
+.dropdown-content a:hover {
+  background-color: #e0f2fe;
+  /* light blue hover */
+}
+
+/* Show the dropdown menu on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Change the background color of the dropdown button when the dropdown content is shown */
+.dropdown:hover .dropbtn {
+  background-color: #0369a1;
+  /* darker primary blue */
+}
+
+/* =========================================
+   RESPONSIVE DESIGN FOR ALL SCREEN SIZES
+========================================= */
+
+/* GLOBAL RESPONSIVENESS */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* =========================================
+   RESPONSIVE NAVIGATION
+========================================= */
+
+header .navbar {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 15px !important;
+  gap: 12px;
+}
+
+.logo-box {
+  flex-shrink: 0;
+  width: 55px;
+  height: 55px;
+  margin-right: 10px;
+}
+
+.logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 25px;
+}
+
+header .navbar a {
+  font-size: clamp(16px, 2.2vw, 30px) !important;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   RESPONSIVE CONTENT SECTIONS
+========================================= */
+
+main {
+  width: 100%;
+  max-width: 100%;
+}
+
+.section1 {
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(25px, 5vw, 60px) clamp(15px, 7vw, 100px);
+}
+
+.section1 h2 {
+  font-size: clamp(25px, 3.5vw, 36px);
+  margin-bottom: 20px;
+}
+
+.section1 p {
+  width: 100%;
+  max-width: 900px;
+  font-size: clamp(15px, 1.8vw, 18px);
+  line-height: 1.7;
+  margin: 0 auto;
+  overflow-wrap: break-word;
+}
+
+
+/* =========================================
+   RESPONSIVE BACKGROUND IMAGES
+========================================= */
+
+.c,
+.c1,
+.c2,
+.c3,
+.c4,
+.c5,
+.c6,
+.c7,
+.c8,
+.cover,
+.cover2,
+.cover3,
+.cover4,
+.cover5,
+.pic,
+.pic1,
+.pic2,
+.pic3,
+.pic4,
+.im,
+.im1,
+.im2,
+.im3,
+.im4 {
+
+  width: 100%;
+  max-width: 100%;
+  background-position: center;
+  background-size: cover;
+}
+
+
+/* =========================================
+   RESPONSIVE LEARN MORE BUTTONS
+========================================= */
+
+.learn-more {
+  width: 100%;
+  padding: 15px 10px;
+}
+
+.learn-more a {
+  max-width: 100%;
+  font-size: clamp(14px, 1.8vw, 16px);
+  padding: 10px 18px;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+
+/* =========================================
+   RESPONSIVE FORMS
+========================================= */
+
+#form {
+  width: calc(100% - 32px);
+  max-width: 500px;
+  margin: 50px auto;
+}
+
+input[type=text],
+input[type=password],
+input[type=email] {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  min-height: 35px;
+}
+
+
+/* =========================================
+   RESPONSIVE FOOTER
+========================================= */
+
+.footer {
+  width: 100%;
+  padding: 10px 15px;
+  font-size: clamp(15px, 2vw, 25px);
+  overflow-wrap: break-word;
+}
+
+
+/* =========================================
+   TABLETS - 768px AND BELOW
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+  header .navbar {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 12px 20px;
+  }
+
+  header .navbar a {
+    font-size: 20px !important;
+  }
+
+  .section1 {
+    padding: 35px 35px;
+  }
+
+  .section1 h2 {
+    font-size: 30px;
+  }
+
+  .section1 p {
+    font-size: 17px;
+  }
+
+  .c,
+  .c1,
+  .c2,
+  .c3,
+  .c4,
+  .c5,
+  .c6,
+  .c7,
+  .c8 {
+    height: 230px;
+    background-attachment: scroll;
+  }
+
+  .cover,
+  .cover2,
+  .cover3,
+  .cover4,
+  .cover5,
+  .pic,
+  .pic1,
+  .pic2,
+  .pic3,
+  .pic4,
+  .im,
+  .im1,
+  .im2,
+  .im3,
+  .im4 {
+    background-attachment: scroll;
+  }
+}
+
+
+/* =========================================
+   MOBILE PHONES - 480px AND BELOW
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+  header .navbar {
+    flex-direction: column;
+    padding: 10px !important;
+  }
+
+  .logo-box {
+    margin: 0 auto 5px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 12px 16px;
+  }
+
+  header .navbar a {
+    font-size: 17px !important;
+  }
+
+  .section1 {
+    padding: 25px 18px;
+  }
+
+  .section1 h2 {
+    font-size: 26px;
+    margin-bottom: 15px;
+  }
+
+  .section1 p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .c,
+  .c1,
+  .c2,
+  .c3,
+  .c4,
+  .c5,
+  .c6,
+  .c7,
+  .c8 {
+    height: 180px;
+    background-attachment: scroll;
+  }
+
+  .learn-more {
+    padding: 12px 10px;
+  }
+
+  .learn-more a {
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+
+  #form {
+    width: calc(100% - 30px);
+    margin: 30px auto;
+    padding: 15px;
+    font-size: 18px;
+  }
+
+  input[type=submit] {
+    font-size: 18px;
+  }
+
+  .footer {
+    font-size: 15px;
+  }
+}
+
+
+/* =========================================
+   VERY SMALL PHONES - 320px AND BELOW
+========================================= */
+
+@media screen and (max-width: 320px) {
+
+  header .navbar a {
+    font-size: 15px !important;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .section1 {
+    padding: 20px 12px;
+  }
+
+  .section1 h2 {
+    font-size: 23px;
+  }
+
+  .section1 p {
+    font-size: 15px;
+  }
+}
+
+/* CHEMISTRY PAGE RESPONSIVENESS */
+
+.im,
+.im1,
+.im2,
+.im3,
+.im4 {
+  width: 100%;
+  height: 300px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Prevent long paragraphs from overflowing */
+.section1 p {
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+}
+
+/* Improve image behaviour on mobile */
+@media screen and (max-width: 768px) {
+
+  .im,
+  .im1,
+  .im2,
+  .im3,
+  .im4 {
+    height: 220px;
+    background-attachment: scroll;
+  }
+}
+
+@media screen and (max-width: 480px) {
+
+  .im,
+  .im1,
+  .im2,
+  .im3,
+  .im4 {
+    height: 170px;
+  }
+}
+
+/* =================================
+   FLOATING NAVIGATION BUTTONS
+================================= */
+
+.floating-buttons {
+  position: fixed !important;
+  right: 25px !important;
+  bottom: 25px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 12px !important;
+  z-index: 99999 !important;
+}
+
+/* BACK TO TOP */
+#backToTop {
+  position: relative !important;
+  display: flex !important;
+
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  background-color: #0284c7 !important;
+  color: white !important;
+
+  border: none !important;
+  border-radius: 50% !important;
+
+  font-family: Arial, sans-serif !important;
+  font-size: 28px !important;
+  font-weight: bold !important;
+
+  padding: 0 !important;
+  line-height: 1 !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer !important;
+}
+
+#backToTop:hover {
+  background-color: #0369a1 !important;
+}
+
+/* E-PORTFOLIO */
+.portfolio-button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px;
+
+  padding: 12px 18px !important;
+  background-color: #0a3a57 !important;
+  color: white !important;
+
+  border-radius: 30px;
+  text-decoration: none !important;
+  font-size: 16px;
+  font-weight: 600;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.portfolio-button:hover {
+  background-color: #075985 !important;
+  color: white !important;
+}
+
+@media screen and (max-width: 600px) {
+  .floating-buttons {
+    right: 15px !important;
+    bottom: 18px !important;
+  }
+
+  #backToTop {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    font-size: 24px !important;
+  }
+
+  .portfolio-button {
+    padding: 10px 14px !important;
+    font-size: 13px !important;
+  }
+}
